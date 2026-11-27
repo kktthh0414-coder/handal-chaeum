@@ -7,3 +7,8 @@
 
 .brand{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}.brand .logo{display:block;width:50px;height:50px;flex-shrink:0;padding:0;margin:0;background:transparent;border-radius:0}.hero .divider{background:#ffffff25}.daily-inline{padding:22px 26px;margin-bottom:20px;border-radius:20px;background:var(--green);color:#fffdf0}.daily-inline .pill{background:#ffffff19;color:#f4f0dc}.daily-number{font-size:36px;font-weight:700;letter-spacing:-1px;margin:6px 0}.daily-number small,.hero .big small{font-size:16px;font-weight:400;letter-spacing:0}.daily-formula{font-size:13px;color:#d0dfd1}.daily-divider{height:1px;background:#ffffff25;margin:14px 0}.hero .big{line-height:1.35;margin:18px 0}.hero .muted{overflow-wrap:anywhere}
 @media(max-width:740px){.brand .logo{width:42px;height:42px}.brand{gap:8px;font-size:20px}.daily-inline{padding:20px}.daily-number{font-size:32px}.hero .big{font-size:42px}.hero .big small{font-size:14px}}
+
+.budget-change{display:block;width:fit-content;max-width:100%;margin-top:8px;padding:6px 10px;border-radius:10px;background:var(--light);color:var(--green);font-size:14px;overflow-wrap:anywhere}
+
+/* Keep category names and amounts readable on narrow screens. */
+.category>.row{align-items:flex-start}.category>.row>.row{min-width:0;flex:1;justify-content:flex-start}.category>.row>.row>div{min-width:0}.category>.row>div:last-child{flex-shrink:0}.actions{flex-wrap:wrap}input,select,textarea{min-width:0}.budget-change{line-height:1.6}#restore-form input[type=file]{white-space:normal;overflow-wrap:anywhere}
