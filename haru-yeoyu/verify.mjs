@@ -13,7 +13,7 @@ const base=()=>({start:'2026-11-01',end:'2026-11-30',testDate:'2026-11-17',total
 const events={},nodes=new Map(),memory=new Map();
 function node(id){if(!nodes.has(id))nodes.set(id,{innerHTML:'',textContent:'',style:{},value:'',open:false,contains:()=>true,addEventListener(type,fn){if(type==="close")this.onclose=fn;else this[type]=fn;},showModal(){this.open=true;},close(){this.open=false;},click(){}});return nodes.get(id);}
 const nav=['home','records','budget','fixed'].map(tab=>({dataset:{tab},classList:{toggle(){}},setAttribute(){}}));
-const sandbox={console,Intl,Date,JSON,Math,Blob,URL,structuredClone:x=>JSON.parse(JSON.stringify(x)),setTimeout:()=>1,clearTimeout(){},setInterval(fn){sandbox.tick=fn;},alert(){},confirm:()=>true,localStorage:{getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v)},window:{scrollTo(){}},document:{hidden:false,querySelector:s=>node(s),querySelectorAll:()=>nav,addEventListener:(type,fn)=>events[type]=fn,createElement:()=>node('download')}};
+const sandbox={console,Intl,Date,JSON,Math,Blob,URL,structuredClone:x=>JSON.parse(JSON.stringify(x)),setTimeout:()=>1,clearTimeout(){},setInterval(fn){sandbox.tick=fn;},alert(){},confirm:()=>true,localStorage:{getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v)},window:{scrollTo(){}},document:{hidden:false,querySelector:s=>node(s),querySelectorAll:selector=>selector==='[data-tab]'?nav:[],addEventListener:(type,fn)=>events[type]=fn,createElement:()=>node('download')}};
 memory.set('haru-yeoyu-v1',JSON.stringify(base()));
 vm.createContext(sandbox);vm.runInContext(core,sandbox);vm.runInContext(app,sandbox);
 const run=s=>vm.runInContext(s,sandbox);
@@ -87,3 +87,4 @@ test('단일 HTML이 검증한 분리 소스와 일치',()=>{const bundled=fs.re
 
 export const results={passed:checks.length,checks};
 console.log(JSON.stringify(results,null,2));
+
